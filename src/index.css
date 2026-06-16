@@ -462,10 +462,7 @@ body {
 .ground-area {
   position: absolute;
   z-index: 5;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 45%;
+  inset: 0;
   pointer-events: none;
 }
 
@@ -474,18 +471,32 @@ body {
   position: absolute;
   width: 66px;
   height: 78px;
-  animation: egg-appear 0.4s ease-out;
+  animation: egg-fall 0.6s ease-out;
   transform: translate(-50%, -50%);
 }
 .egg-wrapper.wobble {
-  animation: egg-wobble 0.4s ease-out, egg-appear 0.4s ease-out;
+  animation: egg-fall 0.6s ease-out, egg-wobble 1.2s ease-in-out 0.6s infinite;
 }
 .egg-wrapper.shaking {
   animation: egg-shake 0.15s ease-in-out infinite;
 }
-@keyframes egg-appear {
-  from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
-  to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+@keyframes egg-fall {
+  0% {
+    transform: translate(-50%, calc(-100vh - 50px)) scale(0.4);
+    opacity: 0.3;
+  }
+  70% {
+    transform: translate(-50%, calc(-50% + 20px)) scale(1.05);
+    opacity: 1;
+  }
+  85% {
+    transform: translate(-50%, calc(-50% - 6px)) scale(0.98);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
 }
 @keyframes egg-wobble {
   0%, 100% { transform: translate(-50%, -50%) rotate(0); }

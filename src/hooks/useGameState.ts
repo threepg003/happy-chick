@@ -17,8 +17,8 @@ export function useGameState() {
     const id = nextId.current++
 
     setTimeout(() => {
-      const x = 5 + Math.random() * 80   // 5%-85%
-      const y = 5 + Math.random() * 70   // 5%-75%
+      const x = 3 + Math.random() * 90   // 3%-93%，全屏横向
+      const y = 5 + Math.random() * 78   // 5%-83%，全屏纵向
       setEggs(prev => [...prev.slice(-(MAX_ITEMS - 1)), { id, state: 'fresh', x, y }])
       setCount(c => c + 1)
       setIsLaying(false)
