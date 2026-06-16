@@ -1,0 +1,661 @@
+@import "tailwindcss";
+
+/* ========== 全局 ========== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'PingFang SC', system-ui, sans-serif;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ========== 游戏容器 ========== */
+.game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #87CEEB 0%, #B0E0FF 40%, #90EE90 75%, #7CCD7C 100%);
+  overflow: hidden;
+}
+
+/* ========== 天空 ========== */
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cloud {
+  position: absolute;
+  font-size: 40px;
+  opacity: 0.6;
+  animation: cloud-drift linear infinite;
+}
+.cloud-1 { top: 6%; left: -50px; font-size: 48px; animation-duration: 25s; }
+.cloud-2 { top: 14%; left: -80px; font-size: 36px; animation-duration: 35s; animation-delay: -10s; }
+.cloud-3 { top: 4%; left: -30px; font-size: 42px; animation-duration: 30s; animation-delay: -20s; }
+.sun {
+  position: absolute;
+  top: 12px;
+  right: 30px;
+  font-size: 50px;
+  animation: sun-spin 8s linear infinite;
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 100px)); }
+}
+@keyframes sun-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ========== 小鸟（参考图风格） ========== */
+.bird {
+  position: absolute;
+  width: 50px;
+  height: 40px;
+  animation: bird-fly-reverse linear infinite;
+  pointer-events: none;
+}
+
+/* 身体 — 参考图的圆黄身 */
+.bird-body {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 32px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 45% 35%, #FFEB3B, #FFD700 60%, #FFC107);
+  border: 2px solid #8B4513;
+  box-shadow: inset -3px -3px 8px rgba(180,100,0,0.15);
+}
+/* 白肚子 */
+.bird-belly {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  border: 1.5px solid #8B4513;
+}
+
+/* 头 — 朝右（身体右侧） */
+.bird-head {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 22px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 30%, #FFEB3B, #FFD700);
+  border: 2px solid #8B4513;
+  z-index: 2;
+}
+/* 眼睛 — 眯眼 */
+.bird-eye {
+  position: absolute;
+  top: 6px;
+  width: 7px;
+  height: 3px;
+  border-radius: 3px;
+  background: #333;
+}
+.bird-eye.left  { left: 5px; }
+.bird-eye.right { right: 5px; }
+/* 腮红 */
+.bird-blush {
+  position: absolute;
+  top: 10px;
+  width: 5px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 150, 150, 0.7);
+}
+.bird-blush.left  { left: 2px; }
+.bird-blush.right { right: 2px; }
+/* 嘴巴 */
+.bird-beak {
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid #FF9800;
+}
+
+/* 翅膀 — 羽毛状 */
+.bird-wing {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  width: 18px;
+  height: 22px;
+  background: #FFD54F;
+  border: 2px solid #8B4513;
+  border-radius: 50% 50% 0 50%;
+  transform-origin: right bottom;
+  animation: bird-wing-flap 0.3s ease-in-out infinite alternate;
+  z-index: 3;
+}
+.bird-wing::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 2px;
+  width: 10px;
+  height: 14px;
+  border: 1.5px solid #8B4513;
+  border-radius: 50% 50% 0 50%;
+  background: transparent;
+}
+
+/* 尾巴 */
+.bird-tail {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 14px;
+  height: 10px;
+  background: #FFC107;
+  border: 2px solid #8B4513;
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(-20deg);
+  transform-origin: right center;
+}
+
+/* 位置和动画 — 头朝右 = 从右往左飞 */
+.bird-1 { top: 8%;  animation-duration: 14s; animation-delay: -2s; }
+.bird-2 { top: 15%; animation-duration: 18s; animation-delay: -8s; }
+.bird-3 { top: 5%;  animation-duration: 16s; animation-delay: -14s; }
+.bird-4 { top: 20%; animation-duration: 20s; animation-delay: -5s; }
+
+@keyframes bird-fly-reverse {
+  from { transform: translateX(calc(100vw + 50px)) scaleX(-1); }
+  to   { transform: translateX(-60px) scaleX(-1); }
+}
+@keyframes bird-wing-flap {
+  0%   { transform: rotate(-10deg) scale(1); }
+  100% { transform: rotate(-35deg) scale(1.05); }
+}
+
+/* ========== 顶部信息栏 ========== */
+.game-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+}
+.header-left { display: flex; align-items: center; gap: 6px; }
+.header-icon { font-size: 22px; }
+.header-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #e75480;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.header-center {
+  font-size: 12px;
+  color: #666;
+  background: rgba(255,255,255,0.5);
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+.reset-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.6);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.reset-btn:hover {
+  background: rgba(255,255,255,0.9);
+  transform: rotate(30deg);
+}
+
+/* ========== 操作提示 ========== */
+.hint {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  font-size: 18px;
+  color: rgba(255,255,255,0.6);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  animation: hint-pulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.4; transform: translate(-50%, 50%) scale(1); }
+  50%      { opacity: 1;   transform: translate(-50%, 50%) scale(1.05); }
+}
+
+/* ========== 母鸡区域 ========== */
+.hen-area {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+/* ========== 母鸡 ========== */
+.hen-wrapper {
+  position: relative;
+  width: 200px;
+  height: 220px;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+}
+
+/* 身体 */
+.hen-body {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 115px;
+  border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+  background: radial-gradient(ellipse at 45% 35%, #FFB6D9, #FF7EB3 60%, #FF6B9D);
+  box-shadow:
+    inset -6px -10px 20px rgba(200,60,100,0.2),
+    inset 6px 6px 20px rgba(255,200,220,0.5);
+  transition: transform 0.3s ease;
+}
+.hen-body.squat {
+  transform: translateX(-50%) translateY(18px) scaleY(0.85);
+}
+
+/* 尾巴 */
+.hen-tail {
+  position: absolute;
+  bottom: 25px;
+  right: -20px;
+  display: flex;
+  gap: 3px;
+}
+.hen-tail-feather {
+  width: 14px;
+  height: 30px;
+  border-radius: 50%;
+  background: #FF99C8;
+  transform: rotate(15deg);
+  transform-origin: bottom center;
+  animation: tail-wag 2s ease-in-out infinite;
+}
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(15deg); }
+  50%      { transform: rotate(5deg); }
+}
+
+/* 翅膀 */
+.hen-wing {
+  position: absolute;
+  bottom: 15px;
+  left: -10px;
+  width: 40px;
+  height: 30px;
+  border-radius: 50% 50% 0 50%;
+  background: #FF8FB8;
+  transform-origin: right center;
+  transition: transform 0.2s;
+}
+.hen-wing.flap {
+  animation: wing-flap 0.3s ease-in-out 2;
+}
+@keyframes wing-flap {
+  0%, 100% { transform: rotate(0); }
+  50%      { transform: rotate(-40deg) scaleX(1.3); }
+}
+
+/* 头 */
+.hen-head {
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 45% 35%, #FFC4DF, #FF7EB3);
+}
+.hen-eye {
+  position: absolute;
+  top: 16px;
+  width: 10px;
+  height: 12px;
+  border-radius: 50%;
+  background: #333;
+}
+.hen-eye::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: white;
+}
+.hen-eye.left  { left: 16px; }
+.hen-eye.right { right: 16px; }
+.hen-head.blink .hen-eye {
+  height: 2px;
+  top: 20px;
+}
+.hen-head.blink .hen-eye::after { display: none; }
+
+/* 嘴 */
+.hen-beak {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid #FF8A65;
+}
+.hen-body.squat .hen-beak {
+  border-top-color: #E64A19;
+}
+
+/* 鸡冠 */
+.hen-comb {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 16px solid #FF5252;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+}
+
+/* 肉垂 */
+.hen-wattle {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 10px solid #FF7B81;
+  opacity: 0.6;
+}
+
+/* 腿 */
+.hen-legs {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 28px;
+}
+.hen-leg {
+  width: 6px;
+  height: 30px;
+  background: #FF8A65;
+  border-radius: 3px;
+}
+.hen-body.squat + .hen-legs .hen-leg {
+  height: 16px;
+}
+
+/* 下蛋特效 */
+.lay-effect {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.lay-spark {
+  position: absolute;
+  font-size: 14px;
+  animation: spark-fly 0.6s ease-out forwards;
+  opacity: 0;
+}
+@keyframes spark-fly {
+  0%   { transform: translateY(0) scale(0); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { transform: translateY(-30px) translateX(var(--dx, 0)) scale(1.2); opacity: 0; }
+}
+.lay-spark:nth-child(1) { --dx: -20px; }
+.lay-spark:nth-child(2) { --dx: 0px;   }
+.lay-spark:nth-child(3) { --dx: 20px;  }
+
+/* ========== 地面区域 ========== */
+.ground-area {
+  position: absolute;
+  z-index: 5;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  pointer-events: none;
+}
+
+/* ========== 蛋 ========== */
+.egg-wrapper {
+  position: absolute;
+  width: 66px;
+  height: 78px;
+  animation: egg-appear 0.4s ease-out;
+  transform: translate(-50%, -50%);
+}
+.egg-wrapper.wobble {
+  animation: egg-wobble 0.4s ease-out, egg-appear 0.4s ease-out;
+}
+.egg-wrapper.shaking {
+  animation: egg-shake 0.15s ease-in-out infinite;
+}
+@keyframes egg-appear {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+@keyframes egg-wobble {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0); }
+  25%      { transform: translate(-50%, -50%) rotate(-6deg); }
+  75%      { transform: translate(-50%, -50%) rotate(6deg); }
+}
+@keyframes egg-shake {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-2deg) translateX(0); }
+  50%      { transform: translate(-50%, -50%) rotate(2deg) translateX(3px); }
+}
+
+.egg-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(ellipse at 40% 30%, #FFFFF0, #FFF8DC 50%, #F5DEB3);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+.egg-body.cracked {
+  background: radial-gradient(ellipse at 40% 30%, #FFE4B5, #F5DEB3 50%, #DEB887);
+}
+
+/* 斑点 */
+.egg-speckle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(139, 90, 43, 0.25);
+}
+/* 高光 */
+.egg-highlight {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 15px;
+  height: 21px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  transform: rotate(-20deg);
+}
+/* 裂缝 SVG */
+.egg-crack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.crack-line {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: crack-draw 0.4s ease-out forwards;
+}
+@keyframes crack-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* 快孵出时的气泡 */
+.egg-voice {
+  position: absolute;
+  top: -27px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 17px;
+  color: #8B4513;
+  white-space: nowrap;
+  animation: voice-pop 0.3s ease-out;
+}
+@keyframes voice-pop {
+  from { transform: translateX(-50%) scale(0); opacity: 0; }
+  to   { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* ========== 孵出的小鸡 ========== */
+.chick-wrapper {
+  position: absolute;
+  width: 63px;
+  height: 72px;
+  animation: chick-pop 0.5s ease-out;
+  transform: translate(-50%, -50%);
+}
+@keyframes chick-pop {
+  0%   { transform: translate(-50%, -50%) scale(0); }
+  50%  { transform: translate(-50%, -50%) scale(1.3); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* 蛋壳碎片 */
+.chick-shell-left,
+.chick-shell-right {
+  position: absolute;
+  z-index: 1;
+  width: 24px;
+  height: 30px;
+  background: #FFF8DC;
+  border-radius: 50% 50% 0 0;
+  animation: shell-fall 0.8s ease-out forwards;
+  opacity: 0.7;
+}
+.chick-shell-left  { left: -6px; top: 0; transform: rotate(-15deg); }
+.chick-shell-right { right: -6px; top: 6px; transform: rotate(20deg); }
+@keyframes shell-fall {
+  0%   { transform: var(--start, rotate(-15deg)) translateY(0); opacity: 0.9; }
+  100% { transform: var(--start, rotate(-15deg)) translateY(30px); opacity: 0.2; }
+}
+.chick-shell-left  { --start: rotate(-15deg); }
+.chick-shell-right { --start: rotate(20deg);  }
+
+/* 小鸡身体 */
+.chick-body {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 30%, #FFEB3B, #FFD600 50%, #FFC107);
+  animation: chick-bob 1.5s ease-in-out infinite;
+}
+@keyframes chick-bob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-5px); }
+}
+
+.chick-eye {
+  position: absolute;
+  top: 14px;
+  width: 8px;
+  height: 9px;
+  border-radius: 50%;
+  background: #333;
+}
+.chick-eye.left  { left: 12px; }
+.chick-eye.right { right: 12px; }
+
+.chick-beak {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #FF8A65;
+}
+
+.chick-wing {
+  position: absolute;
+  top: 18px;
+  width: 14px;
+  height: 11px;
+  border-radius: 50%;
+  background: #FFC107;
+}
+.chick-wing.left  { left: -8px; }
+.chick-wing.right { right: -8px; }
+
+.chick-feet {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+}
+.chick-foot {
+  width: 8px;
+  height: 9px;
+  background: #FF8A65;
+  border-radius: 0 0 3px 3px;
+}
