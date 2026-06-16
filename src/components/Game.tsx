@@ -7,7 +7,10 @@ interface GameProps {
   eggs: EggData[]
   isLaying: boolean
   count: number
-  layEgg: () => void
+  message: string | null
+  layEgg: (x?: number, y?: number) => void
+  layEggAtChick: (x: number, y: number) => void
+  clearMessage: () => void
   reset: () => void
 }
 
@@ -34,7 +37,7 @@ function Bird({ className }: { className: string }) {
   )
 }
 
-export function Game({ eggs, isLaying, count, layEgg, reset }: GameProps) {
+export function Game({ eggs, isLaying, count, message, layEgg, layEggAtChick, clearMessage, reset }: GameProps) {
   // 键盘监听
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -44,6 +47,17 @@ export function Game({ eggs, isLaying, count, layEgg, reset }: GameProps) {
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [layEgg])
+
+  const handleGroundClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = ((e.clientX - rect.left) / rect.width) * 100
+    const y = ((e.clientY - rect.top) / rect.height) * 100
+    layEgg(x, y)
+  }
+
+  const handleChickClick = (data: EggData) => {
+    layEggAtChick(data.x, data.y)
+  }
 
   return (
     <div className="game-container">
@@ -59,13 +73,21 @@ export function Game({ eggs, isLaying, count, layEgg, reset }: GameProps) {
         <Bird className="bird-4" />
       </div>
 
+      {/* 消息提示 */}
+      {message && (
+        <div className="toast-message" onClick={clearMessage}>
+          {message}
+        </div>
+      )}
+
       {/* 母鸡 — 可点击 */}
-      <div className="hen-area" onClick={layEgg}>
+      <div className="hen-area" onClick={() => layEgg()}>
         <Hen isLaying={isLaying} />
       </div>
 
-      {/* 地面 */}
-      <Ground eggs={eggs} />
+      {/* 地面 — 点击空白处下蛋 */}
+
+      <Ground eggs={eggs} onClick={handleGroundClick} onChickClick={handleChickClick} />
 
       {/* 顶部信息 */}
       <div className="game-header">
@@ -74,7 +96,7 @@ export function Game({ eggs, isLaying, count, layEgg, reset }: GameProps) {
           <span className="header-title">快乐小鸡</span>
         </div>
         <div className="header-center">
-          已下 {count} 个蛋 · 点击下蛋
+          已下 {count} 个蛋 · 点击小鸡繁殖
         </div>
         <button className="reset-btn" onClick={reset}>🔄</button>
       </div>
@@ -82,7 +104,7 @@ export function Game({ eggs, isLaying, count, layEgg, reset }: GameProps) {
       {/* 操作提示 */}
       {eggs.length === 0 && (
         <div className="hint">
-          点击母鸡下蛋 🥚
+          点击母鸡 或 点击小鸡 繁殖 🥚
         </div>
       )}
     </div>

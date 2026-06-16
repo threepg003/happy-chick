@@ -577,6 +577,8 @@ body {
   height: 72px;
   animation: chick-pop 0.5s ease-out;
   transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
 }
 @keyframes chick-pop {
   0%   { transform: translate(-50%, -50%) scale(0); }
@@ -669,4 +671,28 @@ body {
   height: 9px;
   background: #FF8A65;
   border-radius: 0 0 3px 3px;
+}
+
+/* ========== Toast 消息提示 ========== */
+.toast-message {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: rgba(255, 107, 107, 0.92);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(255, 107, 107, 0.35);
+  animation: toast-in 0.3s ease-out;
+  pointer-events: auto;
+  cursor: pointer;
+  white-space: nowrap;
+}
+@keyframes toast-in {
+  from { transform: translateX(-50%) translateY(-12px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0);      opacity: 1; }
 }

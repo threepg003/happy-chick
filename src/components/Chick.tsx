@@ -1,8 +1,22 @@
 import type { EggData } from '../types/game'
 
-export function Chick({ data }: { data: EggData }) {
+interface ChickProps {
+  data: EggData
+  onChickClick?: (data: EggData) => void
+}
+
+export function Chick({ data, onChickClick }: ChickProps) {
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    onChickClick?.(data)
+  }
+
   return (
-    <div className="chick-wrapper" style={{ left: `${data.x}%`, top: `${data.y}%` }}>
+    <div
+      className="chick-wrapper"
+      style={{ left: `${data.x}%`, top: `${data.y}%` }}
+      onClick={handleClick}
+    >
       {/* 蛋壳 */}
       <div className="chick-shell-left" />
       <div className="chick-shell-right" />
